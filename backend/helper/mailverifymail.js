@@ -66,8 +66,11 @@ exports.sendVerifyCode = (email, name, code) => {
     </div>`,
   };
 
-  transporter.sendMail(mailOptions, (error, info) => {
-    if (error) {
-    }
-  });
+ transporter.sendMail(mailOptions, (error, info) => {
+  if (error) {
+    console.log("MAIL ERROR:", error);
+  } else {
+    console.log("MAIL SENT:", info.response);
+  }
+});
 };

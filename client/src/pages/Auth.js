@@ -128,8 +128,14 @@ function Auth() {
         navigate("/");
       }, 2000);
     } catch (error) {
-      setError(error.response.data.message);
-    }
+  console.error("Axios error:", error);
+
+  if (error.response?.data?.message) {
+    setError(error.response.data.message);
+  } else {
+    setError(error.message || "Server error");
+  }
+}
   };
   const verifyOTP = async () => {
     try {
@@ -143,9 +149,14 @@ function Auth() {
         setError("OTP do not match");
       }
     } catch (error) {
-      setError("ERROR OCCURRED!");
-      // console.log("error in matching")
-    }
+  console.error(error);
+
+  if (error.response && error.response.data) {
+    setError(error.response.data.message);
+  } else {
+    setError(error.message || "Something went wrong. Please try again.");
+  }
+}
   }
   const signUpWithGoogle = () => {
     window.open(`${process.env.REACT_APP_BACKEND_URL}/auth/google`, "_self");

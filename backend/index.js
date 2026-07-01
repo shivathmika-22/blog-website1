@@ -27,6 +27,8 @@ app.use(
 
 mongoose.set("strictQuery", false);
 mongoose.connect(keys.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log("MongoDB Error:", err));
 
 var store = new MongoDBStore(
   {
